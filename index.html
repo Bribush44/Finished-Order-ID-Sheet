@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Outbound Pallet Load ID Sheet</title>
+  <style>
+    :root {
+      --dark: #111827;
+      --gray: #4b5563;
+      --light: #f3f4f6;
+      --border: #111827;
+      --accent: #1f2937;
+      --blue: #2563eb;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: #e5e7eb;
+      color: var(--dark);
+    }
+
+    .app {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 18px;
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 18px;
+    }
+
+    .panel {
+      background: white;
+      border-radius: 14px;
+      padding: 18px;
+      box-shadow: 0 8px 22px rgba(0,0,0,0.12);
+    }
+
+    h1 {
+      font-size: 24px;
+      margin: 0 0 6px;
+      line-height: 1.15;
+    }
+
+    .subtitle {
+      margin: 0 0 18px;
+      color: var(--gray);
+      font-size: 14px;
+      line-height: 1.4;
+    }
+
+    label {
+      display: block;
+      font-weight: 700;
+      margin: 14px 0 6px;
+      font-size: 14px;
+    }
+
+    input, textarea {
+      width: 100%;
+      border: 2px solid #d1d5db;
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 16px;
+      font-family: Arial, Helvetica, sans-serif;
+      outline: none;
+    }
+
+    input:focus, textarea:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(37,99,235,0.15);
+    }
+
+    textarea {
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .buttons {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    button {
+      border: 0;
+      border-radius: 10px;
+      padding: 14px 10px;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .print-btn {
+      background: var(--blue);
+      color: white;
+    }
+
+    .clear-btn {
+      background: #d1d5db;
+      color: #111827;
+    }
+
+    .hint {
+      font-size: 12px;
+      color: var(--gray);
+      margin-top: 14px;
+      line-height: 1.4;
+    }
+
+    .sheet-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      overflow: auto;
+    }
+
+    .sheet {
+      background: white;
+      width: 8.5in;
+      min-height: 11in;
+      padding: 0.35in;
+      box-shadow: 0 8px 22px rgba(0,0,0,0.18);
+    }
+
+    .print-sheet {
+      border: 6px solid var(--border);
+      min-height: 10.25in;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .sheet-header {
+      background: var(--dark);
+      color: white;
+      text-align: center;
+      padding: 18px 12px;
+      border-bottom: 6px solid var(--border);
+    }
+
+    .sheet-header .title {
+      font-size: 38px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      line-height: 1;
+    }
+
+    .sheet-header .small-title {
+      font-size: 17px;
+      font-weight: 700;
+      margin-top: 8px;
+      letter-spacing: 2px;
+    }
+
+    .big-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-bottom: 5px solid var(--border);
+    }
+
+    .box {
+      padding: 14px;
+      border-right: 5px solid var(--border);
+      border-bottom: 5px solid var(--border);
+      min-height: 112px;
+    }
+
+    .box:nth-child(even) {
+      border-right: 0;
+    }
+
+    .label {
+      font-size: 16px;
+      font-weight: 900;
+      text-transform: uppercase;
+      color: var(--gray);
+      margin-bottom: 8px;
+      letter-spacing: 1px;
+    }
+
+    .value {
+      font-size: 34px;
+      font-weight: 900;
+      line-height: 1.05;
+      overflow-wrap: anywhere;
+    }
+
+    .dock-box .value {
+      font-size: 58px;
+      text-align: center;
+    }
+
+    .pallet-box .value {
+      font-size: 48px;
+      text-align: center;
+    }
+
+    .parts-section {
+      padding: 16px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .parts-label {
+      font-size: 19px;
+      font-weight: 900;
+      text-transform: uppercase;
+      color: var(--gray);
+      letter-spacing: 1px;
+      margin-bottom: 10px;
+    }
+
+    .parts-list {
+      border: 4px solid var(--border);
+      flex: 1;
+      padding: 16px 20px;
+      font-size: 32px;
+      font-weight: 900;
+      line-height: 1.25;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    .footer-note {
+      border-top: 5px solid var(--border);
+      padding: 10px 14px;
+      font-size: 14px;
+      font-weight: 800;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .placeholder {
+      color: #9ca3af;
+    }
+
+    @media (max-width: 900px) {
+      .app {
+        grid-template-columns: 1fr;
+      }
+
+      .sheet-wrap {
+        justify-content: flex-start;
+      }
+    }
+
+    @media print {
+      @page {
+        size: letter portrait;
+        margin: 0.25in;
+      }
+
+      body {
+        background: white;
+      }
+
+      .form-panel {
+        display: none !important;
+      }
+
+      .app {
+        display: block;
+        padding: 0;
+        max-width: none;
+      }
+
+      .sheet-wrap {
+        display: block;
+        overflow: visible;
+      }
+
+      .sheet {
+        width: auto;
+        min-height: auto;
+        padding: 0;
+        box-shadow: none;
+      }
+
+      .print-sheet {
+        min-height: 10.35in;
+        page-break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <section class="panel form-panel">
+      <h1>Outbound Pallet Load ID</h1>
+      <p class="subtitle">Enter shipment details, review the sheet, then print a letter-sized pallet sign.</p>
+
+      <label for="customer">Customer</label>
+      <input id="customer" type="text" placeholder="Example: ABC Foods" />
+
+      <label for="po">Customer PO #</label>
+      <input id="po" type="text" placeholder="Example: PO-123456" />
+
+      <label for="parts">Part Number(s)</label>
+      <textarea id="parts" placeholder="Enter one or more part numbers. Put each part on a new line if needed."></textarea>
+
+      <div class="row">
+        <div>
+          <label for="shipDate">Date Shipping</label>
+          <input id="shipDate" type="date" />
+        </div>
+        <div>
+          <label for="dockDoor">Dock Door</label>
+          <input id="dockDoor" type="text" placeholder="Door 4" />
+        </div>
+      </div>
+
+      <div class="row">
+        <div>
+          <label for="palletNumber">Pallet #</label>
+          <input id="palletNumber" type="number" min="1" placeholder="1" />
+        </div>
+        <div>
+          <label for="totalPallets">Total Pallet Count</label>
+          <input id="totalPallets" type="number" min="1" placeholder="10" />
+        </div>
+      </div>
+
+      <div class="buttons">
+        <button class="print-btn" onclick="window.print()">Print Sheet</button>
+        <button class="clear-btn" onclick="clearForm()">Clear Form</button>
+      </div>
+
+      <p class="hint">Tip: For multiple pallets, change only the Pallet # and print again. The total count stays the same.</p>
+    </section>
+
+    <section class="sheet-wrap">
+      <div class="sheet">
+        <div class="print-sheet">
+          <div class="sheet-header">
+            <div class="title">OUTBOUND LOAD ID</div>
+            <div class="small-title">PALLET STAGING / SHIPPING</div>
+          </div>
+
+          <div class="big-grid">
+            <div class="box">
+              <div class="label">Customer</div>
+              <div class="value" id="outCustomer"><span class="placeholder">Customer Name</span></div>
+            </div>
+            <div class="box">
+              <div class="label">Customer PO #</div>
+              <div class="value" id="outPo"><span class="placeholder">PO Number</span></div>
+            </div>
+            <div class="box">
+              <div class="label">Date Shipping</div>
+              <div class="value" id="outShipDate"><span class="placeholder">Ship Date</span></div>
+            </div>
+            <div class="box dock-box">
+              <div class="label">Dock Door</div>
+              <div class="value" id="outDockDoor"><span class="placeholder">--</span></div>
+            </div>
+            <div class="box pallet-box">
+              <div class="label">Pallet</div>
+              <div class="value" id="outPallet"><span class="placeholder"># / Total</span></div>
+            </div>
+            <div class="box pallet-box">
+              <div class="label">Total Pallet Count</div>
+              <div class="value" id="outTotal"><span class="placeholder">--</span></div>
+            </div>
+          </div>
+
+          <div class="parts-section">
+            <div class="parts-label">Part Number(s)</div>
+            <div class="parts-list" id="outParts"><span class="placeholder">Part numbers will print here</span></div>
+          </div>
+
+          <div class="footer-note">
+            <span>Verify customer, PO, part number, and pallet count before loading.</span>
+            <span>Generated pallet ID sheet</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const fields = [
+      'customer',
+      'po',
+      'parts',
+      'shipDate',
+      'dockDoor',
+      'palletNumber',
+      'totalPallets'
+    ];
+
+    const placeholders = {
+      outCustomer: 'Customer Name',
+      outPo: 'PO Number',
+      outShipDate: 'Ship Date',
+      outDockDoor: '--',
+      outPallet: '# / Total',
+      outTotal: '--',
+      outParts: 'Part numbers will print here'
+    };
+
+    function setText(id, value) {
+      const el = document.getElementById(id);
+      const cleanValue = String(value || '').trim();
+      if (cleanValue) {
+        el.textContent = cleanValue;
+        el.classList.remove('placeholder');
+      } else {
+        el.innerHTML = `<span class="placeholder">${placeholders[id]}</span>`;
+      }
+    }
+
+    function formatDate(dateValue) {
+      if (!dateValue) return '';
+      const [year, month, day] = dateValue.split('-');
+      return `${month}/${day}/${year}`;
+    }
+
+    function updatePreview() {
+      const customer = document.getElementById('customer').value;
+      const po = document.getElementById('po').value;
+      const parts = document.getElementById('parts').value;
+      const shipDate = document.getElementById('shipDate').value;
+      const dockDoor = document.getElementById('dockDoor').value;
+      const palletNumber = document.getElementById('palletNumber').value;
+      const totalPallets = document.getElementById('totalPallets').value;
+
+      setText('outCustomer', customer);
+      setText('outPo', po);
+      setText('outShipDate', formatDate(shipDate));
+      setText('outDockDoor', dockDoor);
+      setText('outTotal', totalPallets);
+
+      const palletText = palletNumber && totalPallets
+        ? `${palletNumber} of ${totalPallets}`
+        : palletNumber
+          ? `${palletNumber}`
+          : totalPallets
+            ? `1 of ${totalPallets}`
+            : '';
+      setText('outPallet', palletText);
+      setText('outParts', parts);
+    }
+
+    function clearForm() {
+      fields.forEach(id => document.getElementById(id).value = '');
+      setToday();
+      updatePreview();
+    }
+
+    function setToday() {
+      const today = new Date();
+      const localDate = new Date(today.getTime() - today.getTimezoneOffset() * 60000)
+        .toISOString()
+        .split('T')[0];
+      document.getElementById('shipDate').value = localDate;
+    }
+
+    fields.forEach(id => {
+      document.getElementById(id).addEventListener('input', updatePreview);
+    });
+
+    setToday();
+    updatePreview();
+  </script>
+</body>
+</html>
